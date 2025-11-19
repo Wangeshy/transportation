@@ -1,0 +1,483 @@
+/* ======================
+   CSS Variables
+   ====================== */
+:root {
+    --primary-color: #3b82f6;
+    --primary-dark: #2563eb;
+    --secondary-color: #64748b;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    
+    /* Transportation colors */
+    --bicycle-color: #10b981;
+    --car-color: #3b82f6;
+    --train-color: #8b5cf6;
+    --walk-color: #f59e0b;
+    --airplane-color: #06b6d4;
+    --bus-color: #ef4444;
+    --boat-color: #0ea5e9;
+    --motorcycle-color: #f97316;
+}
+
+/* ======================
+   Base Reset
+   ====================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ======================
+   Header Styles
+   ====================== */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* ======================
+   Dashboard Grid
+   ====================== */
+.pages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* ======================
+   Page Card Styles
+   ====================== */
+.page-card {
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon svg {
+    width: 64px;
+    height: 64px;
+}
+
+/* ======================
+   Transportation Type Colors
+   ====================== */
+/* Bicycle */
+.page-card[data-transport="bicycle"] .card-icon { 
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); 
+}
+.page-card[data-transport="bicycle"] .card-icon svg { 
+    stroke: var(--bicycle-color); 
+}
+
+/* Car */
+.page-card[data-transport="car"] .card-icon { 
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); 
+}
+.page-card[data-transport="car"] .card-icon svg { 
+    stroke: var(--car-color); 
+}
+
+/* Train */
+.page-card[data-transport="train"] .card-icon { 
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); 
+}
+.page-card[data-transport="train"] .card-icon svg { 
+    stroke: var(--train-color); 
+}
+
+/* Walk */
+.page-card[data-transport="walk"] .card-icon { 
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); 
+}
+.page-card[data-transport="walk"] .card-icon svg { 
+    stroke: var(--walk-color); 
+}
+
+/* Airplane */
+.page-card[data-transport="airplane"] .card-icon { 
+    background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); 
+}
+.page-card[data-transport="airplane"] .card-icon svg { 
+    stroke: var(--airplane-color); 
+}
+
+/* Bus */
+.page-card[data-transport="bus"] .card-icon { 
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); 
+}
+.page-card[data-transport="bus"] .card-icon svg { 
+    stroke: var(--bus-color); 
+}
+
+/* Boat */
+.page-card[data-transport="boat"] .card-icon { 
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); 
+}
+.page-card[data-transport="boat"] .card-icon svg { 
+    stroke: var(--boat-color); 
+}
+
+/* Motorcycle */
+.page-card[data-transport="motorcycle"] .card-icon { 
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); 
+}
+.page-card[data-transport="motorcycle"] .card-icon svg { 
+    stroke: var(--motorcycle-color); 
+}
+
+/* ======================
+   Card Content
+   ====================== */
+.card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.card-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+}
+
+/* ======================
+   Transportation Badge
+   ====================== */
+.transport-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.transport-badge.bicycle { background: #d1fae5; color: #065f46; }
+.transport-badge.car { background: #dbeafe; color: #1e40af; }
+.transport-badge.train { background: #ede9fe; color: #5b21b6; }
+.transport-badge.walk { background: #fef3c7; color: #92400e; }
+.transport-badge.airplane { background: #cffafe; color: #0e7490; }
+.transport-badge.bus { background: #fee2e2; color: #991b1b; }
+.transport-badge.boat { background: #e0f2fe; color: #075985; }
+.transport-badge.motorcycle { background: #ffedd5; color: #9a3412; }
+
+/* ======================
+   Card Actions
+   ====================== */
+.card-actions {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+/* ======================
+   Filters
+   ====================== */
+.filters {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.filters h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ======================
+   Empty State
+   ====================== */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.empty-state svg {
+    width: 64px;
+    height: 64px;
+    stroke: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+}
+
+/* ======================
+   Modal
+   ====================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--surface);
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    display: block;
+}
+
+.modal-icon-wrapper {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-section {
+    margin-bottom: 1rem;
+}
+
+.modal-section h4 {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.modal-section a {
+    color: var(--primary-color);
+    word-break: break-all;
+}
+
+/* ======================
+   Animations
+   ====================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-card {
+    animation: fadeIn 0.3s ease-out forwards;
+    opacity: 0;
+}
+
+/* ======================
+   Responsive Design
+   ====================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .pages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-icon svg {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .filter-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .card-content {
+        padding: 1rem;
+    }
+    
+    .card-actions {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+    }
+    
+    .btn {
+        text-align: center;
+    }
+}

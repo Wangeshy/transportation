@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Transportation Dashboard</h1>
+            <p>Overview of all pages and their transportation modes</p>
+        </header>
+
+        <!-- Filter controls -->
+        <aside class="filters">
+            <h3>Filter by Transport</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="bicycle">🚲 Bicycle</button>
+                <button class="filter-btn" data-filter="car">🚗 Car</button>
+                <button class="filter-btn" data-filter="train">🚂 Train</button>
+                <button class="filter-btn" data-filter="walk">🚶 Walk</button>
+                <button class="filter-btn" data-filter="airplane">✈️ Airplane</button>
+                <button class="filter-btn" data-filter="bus">🚌 Bus</button>
+                <button class="filter-btn" data-filter="boat">⛵ Boat</button>
+                <button class="filter-btn" data-filter="motorcycle">🏍️ Motorcycle</button>
+            </div>
+        </aside>
+
+        <main class="dashboard">
+            <div class="pages-grid" id="pagesGrid">
+                <!-- Cards will be dynamically generated here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for page details -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Page Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

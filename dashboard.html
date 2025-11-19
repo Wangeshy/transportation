@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Dashboard</title>
+    <link rel="stylesheet" href="{% static 'transportation_app/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Transportation Dashboard</h1>
+            <p>Overview of all pages and their transportation modes</p>
+        </header>
+
+        <main class="dashboard">
+            <div class="pages-grid">
+                {% for page in pages %}
+                <div class="page-card" data-transport="{{ page.transportation_type }}">
+                    <div class="card-icon">
+                        <!-- SVG icons based on transportation type -->
+                        {% if page.transportation_type == 'bicycle' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="5" cy="17" r="3"/>
+                            <circle cx="19" cy="17" r="3"/>
+                            <path d="M5 17l7-5 7 5"/>
+                            <path d="M12 12V5l4 4"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'car' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 17h14v-5H5v5z"/>
+                            <path d="M6 12l1.5-4h9L18 12"/>
+                            <circle cx="7.5" cy="17" r="1.5"/>
+                            <circle cx="16.5" cy="17" r="1.5"/>
+                            <path d="M5 12V9"/>
+                            <path d="M19 12V9"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'train' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="4" y="3" width="16" height="16" rx="2"/>
+                            <path d="M4 11h16"/>
+                            <path d="M12 3v8"/>
+                            <circle cx="8" cy="15" r="1"/>
+                            <circle cx="16" cy="15" r="1"/>
+                            <path d="M8 19l-2 3"/>
+                            <path d="M16 19l2 3"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'walk' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="4" r="2"/>
+                            <path d="M12 6v4l3 2"/>
+                            <path d="M9 10l3 2"/>
+                            <path d="M12 12v4"/>
+                            <path d="M9 22l3-6"/>
+                            <path d="M15 22l-3-6"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'airplane' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L8 8h3v6H8l4 6 4-6h-3V8h3L12 2z" transform="rotate(90 12 12)"/>
+                            <path d="M3 12h4"/>
+                            <path d="M17 12h4"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'bus' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="4" y="4" width="16" height="14" rx="2"/>
+                            <path d="M4 10h16"/>
+                            <path d="M8 4V2"/>
+                            <path d="M16 4V2"/>
+                            <circle cx="8" cy="15" r="1"/>
+                            <circle cx="16" cy="15" r="1"/>
+                            <path d="M4 18h16"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'boat' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 20c2-2 4-2 6-2s4 0 6 2c2-2 4-2 6-2"/>
+                            <path d="M4 18l8-14 8 14"/>
+                            <path d="M12 4v10"/>
+                        </svg>
+                        
+                        {% elif page.transportation_type == 'motorcycle' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="5" cy="17" r="3"/>
+                            <circle cx="19" cy="17" r="3"/>
+                            <path d="M5 17h6l4-7h4"/>
+                            <path d="M11 17l4-7"/>
+                            <circle cx="15" cy="10" r="1"/>
+                        </svg>
+                        
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-content">
+                        <h3 class="card-title">{{ page.name }}</h3>
+                        <span class="transport-badge {{ page.transportation_type }}">
+                            {{ page.get_transportation_type_display }}
+                        </span>
+                        {% if page.description %}
+                        <p class="card-description">{{ page.description|truncatewords:15 }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-actions">
+                        <a href="{% url 'transportation_app:page_detail' page.pk %}" class="btn btn-primary">
+                            View Details
+                        </a>
+                        {% if page.url %}
+                        <a href="{{ page.url }}" class="btn btn-secondary" target="_blank">
+                            Visit Page
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2L8 8h3v6H8l4 6 4-6h-3V8h3L12 2z"/>
+                    </svg>
+                    <h3>No Pages Found</h3>
+                    <p>Add some pages to see them displayed here with their transportation icons.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+
+        <!-- Filter controls -->
+        <aside class="filters">
+            <h3>Filter by Transport</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="bicycle">🚲 Bicycle</button>
+                <button class="filter-btn" data-filter="car">🚗 Car</button>
+                <button class="filter-btn" data-filter="train">🚂 Train</button>
+                <button class="filter-btn" data-filter="walk">🚶 Walk</button>
+                <button class="filter-btn" data-filter="airplane">✈️ Airplane</button>
+                <button class="filter-btn" data-filter="bus">🚌 Bus</button>
+                <button class="filter-btn" data-filter="boat">⛵ Boat</button>
+                <button class="filter-btn" data-filter="motorcycle">🏍️ Motorcycle</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="{% static 'transportation_app/js/dashboard.js' %}"></script>
+</body>
+</html>

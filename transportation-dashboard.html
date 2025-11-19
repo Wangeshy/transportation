@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Dashboard</title>
+    <style>
+        /* Base Reset and Variables */
+        :root {
+            --primary-color: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary-color: #64748b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            /* Transportation colors */
+            --bicycle-color: #10b981;
+            --car-color: #3b82f6;
+            --train-color: #8b5cf6;
+            --walk-color: #f59e0b;
+            --airplane-color: #06b6d4;
+            --bus-color: #ef4444;
+            --boat-color: #0ea5e9;
+            --motorcycle-color: #f97316;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Dashboard Grid */
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Page Card Styles */
+        .page-card {
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-icon {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon svg {
+            width: 64px;
+            height: 64px;
+        }
+
+        /* Icon colors based on transportation type */
+        .page-card[data-transport="bicycle"] .card-icon { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+        .page-card[data-transport="bicycle"] .card-icon svg { stroke: var(--bicycle-color); }
+        
+        .page-card[data-transport="car"] .card-icon { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+        .page-card[data-transport="car"] .card-icon svg { stroke: var(--car-color); }
+        
+        .page-card[data-transport="train"] .card-icon { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); }
+        .page-card[data-transport="train"] .card-icon svg { stroke: var(--train-color); }
+        
+        .page-card[data-transport="walk"] .card-icon { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+        .page-card[data-transport="walk"] .card-icon svg { stroke: var(--walk-color); }
+        
+        .page-card[data-transport="airplane"] .card-icon { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); }
+        .page-card[data-transport="airplane"] .card-icon svg { stroke: var(--airplane-color); }
+        
+        .page-card[data-transport="bus"] .card-icon { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); }
+        .page-card[data-transport="bus"] .card-icon svg { stroke: var(--bus-color); }
+        
+        .page-card[data-transport="boat"] .card-icon { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .page-card[data-transport="boat"] .card-icon svg { stroke: var(--boat-color); }
+        
+        .page-card[data-transport="motorcycle"] .card-icon { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); }
+        .page-card[data-transport="motorcycle"] .card-icon svg { stroke: var(--motorcycle-color); }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+        }
+
+        /* Transportation Badge */
+        .transport-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .transport-badge.bicycle { background: #d1fae5; color: #065f46; }
+        .transport-badge.car { background: #dbeafe; color: #1e40af; }
+        .transport-badge.train { background: #ede9fe; color: #5b21b6; }
+        .transport-badge.walk { background: #fef3c7; color: #92400e; }
+        .transport-badge.airplane { background: #cffafe; color: #0e7490; }
+        .transport-badge.bus { background: #fee2e2; color: #991b1b; }
+        .transport-badge.boat { background: #e0f2fe; color: #075985; }
+        .transport-badge.motorcycle { background: #ffedd5; color: #9a3412; }
+
+        /* Card Actions */
+        .card-actions {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        /* Filters */
+        .filters {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .filters h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+        }
+
+        /* Modal for Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-icon svg {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-card {
+            animation: fadeIn 0.3s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Transportation Dashboard</h1>
+            <p>Overview of all pages and their transportation modes</p>
+        </header>
+
+        <!-- Filter controls -->
+        <aside class="filters">
+            <h3>Filter by Transport</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="bicycle">🚲 Bicycle</button>
+                <button class="filter-btn" data-filter="car">🚗 Car</button>
+                <button class="filter-btn" data-filter="train">🚂 Train</button>
+                <button class="filter-btn" data-filter="walk">🚶 Walk</button>
+                <button class="filter-btn" data-filter="airplane">✈️ Airplane</button>
+                <button class="filter-btn" data-filter="bus">🚌 Bus</button>
+                <button class="filter-btn" data-filter="boat">⛵ Boat</button>
+                <button class="filter-btn" data-filter="motorcycle">🏍️ Motorcycle</button>
+            </div>
+        </aside>
+
+        <main class="dashboard">
+            <div class="pages-grid" id="pagesGrid">
+                <!-- Cards will be dynamically generated here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for page details -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Page Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample page data - you can modify this array to add/remove pages
+        const pages = [
+            {
+                id: 1,
+                name: 'Downtown Office',
+                description: 'Main corporate headquarters located in the city center. Easily accessible by public transit.',
+                transportationType: 'train',
+                url: 'https://example.com/downtown-office'
+            },
+            {
+                id: 2,
+                name: 'Suburban Branch',
+                description: 'Our suburban location with ample parking space for visitors and employees.',
+                transportationType: 'car',
+                url: 'https://example.com/suburban-branch'
+            },
+            {
+                id: 3,
+                name: 'Beach Resort',
+                description: 'Luxury beachfront property accessible by boat from the mainland.',
+                transportationType: 'boat',
+                url: 'https://example.com/beach-resort'
+            },
+            {
+                id: 4,
+                name: 'Mountain Retreat',
+                description: 'Scenic hiking destination with beautiful trails and nature walks.',
+                transportationType: 'walk',
+                url: 'https://example.com/mountain-retreat'
+            },
+            {
+                id: 5,
+                name: 'International Hub',
+                description: 'Global headquarters accessible via major international airports.',
+                transportationType: 'airplane',
+                url: 'https://example.com/international-hub'
+            },
+            {
+                id: 6,
+                name: 'University Campus',
+                description: 'Eco-friendly campus with bike lanes and rental stations throughout.',
+                transportationType: 'bicycle',
+                url: 'https://example.com/university-campus'
+            },
+            {
+                id: 7,
+                name: 'Shopping District',
+                description: 'Major shopping area with regular bus routes and stops.',
+                transportationType: 'bus',
+                url: 'https://example.com/shopping-district'
+            },
+            {
+                id: 8,
+                name: 'Tech Park',
+                description: 'Innovation district popular with motorcycle commuters.',
+                transportationType: 'motorcycle',
+                url: 'https://example.com/tech-park'
+            },
+            {
+                id: 9,
+                name: 'Historic District',
+                description: 'Pedestrian-friendly area with cobblestone streets and walking tours.',
+                transportationType: 'walk',
+                url: 'https://example.com/historic-district'
+            },
+            {
+                id: 10,
+                name: 'Railway Station',
+                description: 'Central transportation hub connecting multiple train lines.',
+                transportationType: 'train',
+                url: 'https://example.com/railway-station'
+            }
+        ];
+
+        // Transportation icons SVG
+        const transportIcons = {
+            bicycle: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="5" cy="17" r="3"/>
+                    <circle cx="19" cy="17" r="3"/>
+                    <path d="M5 17l7-5 7 5"/>
+                    <path d="M12 12V5l4 4"/>
+                </svg>
+            `,
+            car: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M5 17h14v-5H5v5z"/>
+                    <path d="M6 12l1.5-4h9L18 12"/>
+                    <circle cx="7.5" cy="17" r="1.5"/>
+                    <circle cx="16.5" cy="17" r="1.5"/>
+                </svg>
+            `,
+            train: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="4" y="3" width="16" height="16" rx="2"/>
+                    <path d="M4 11h16"/>
+                    <path d="M12 3v8"/>
+                    <circle cx="8" cy="15" r="1"/>
+                    <circle cx="16" cy="15" r="1"/>
+                    <path d="M8 19l-2 3"/>
+                    <path d="M16 19l2 3"/>
+                </svg>
+            `,
+            walk: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="4" r="2"/>
+                    <path d="M12 6v4l3 2"/>
+                    <path d="M9 10l3 2"/>
+                    <path d="M12 12v4"/>
+                    <path d="M9 22l3-6"/>
+                    <path d="M15 22l-3-6"/>
+                </svg>
+            `,
+            airplane: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+            `,
+            bus: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="4" y="4" width="16" height="14" rx="2"/>
+                    <path d="M4 10h16"/>
+                    <path d="M8 4V2"/>
+                    <path d="M16 4V2"/>
+                    <circle cx="8" cy="15" r="1"/>
+                    <circle cx="16" cy="15" r="1"/>
+                </svg>
+            `,
+            boat: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                    <path d="M4 18l8-12 8 12"/>
+                    <path d="M12 6v8"/>
+                </svg>
+            `,
+            motorcycle: `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="5" cy="17" r="3"/>
+                    <circle cx="19" cy="17" r="3"/>
+                    <path d="M5 17h6l4-7h4"/>
+                    <path d="M11 17l4-7"/>
+                    <circle cx="15" cy="10" r="1"/>
+                </svg>
+            `
+        };
+
+        // Transportation display names
+        const transportNames = {
+            bicycle: 'Bicycle',
+            car: 'Car',
+            train: 'Train',
+            walk: 'Walk',
+            airplane: 'Airplane',
+            bus: 'Bus',
+            boat: 'Boat',
+            motorcycle: 'Motorcycle'
+        };
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPages(pages);
+            initializeFilters();
+        });
+
+        // Render all page cards
+        function renderPages(pagesToRender) {
+            const grid = document.getElementById('pagesGrid');
+            grid.innerHTML = '';
+
+            if (pagesToRender.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <h3>No Pages Found</h3>
+                        <p>No pages match the selected transportation type.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            pagesToRender.forEach((page, index) => {
+                const card = createPageCard(page, index);
+                grid.appendChild(card);
+            });
+        }
+
+        // Create a single page card
+        function createPageCard(page, index) {
+            const card = document.createElement('div');
+            card.className = 'page-card';
+            card.setAttribute('data-transport', page.transportationType);
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="card-icon">
+                    ${transportIcons[page.transportationType]}
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">${page.name}</h3>
+                    <span class="transport-badge ${page.transportationType}">
+                        ${transportNames[page.transportationType]}
+                    </span>
+                    <p class="card-description">${truncateText(page.description, 80)}</p>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="showDetails(${page.id})">
+                        View Details
+                    </button>
+                    ${page.url ? `
+                        <a href="${page.url}" class="btn btn-secondary" target="_blank">
+                            Visit Page
+                        </a>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Truncate text to a specific length
+        function truncateText(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            return text.substr(0, maxLength) + '...';
+        }
+
+        // Initialize filter buttons
+        function initializeFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter and render pages
+                    if (filter === 'all') {
+                        renderPages(pages);
+                    } else {
+                        const filteredPages = pages.filter(page => page.transportationType === filter);
+                        renderPages(filteredPages);
+                    }
+                });
+            });
+        }
+
+        // Show page details in modal
+        function showDetails(pageId) {
+            const page = pages.find(p => p.id === pageId);
+            if (!page) return;
+
+            const modal = document.getElementById('detailModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = page.name;
+            modalBody.innerHTML = `
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div class="modal-icon" style="stroke: var(--${page.transportationType}-color);">
+                        ${transportIcons[page.transportationType]}
+                    </div>
+                    <span class="transport-badge ${page.transportationType}">
+                        ${transportNames[page.transportationType]}
+                    </span>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Description</h4>
+                    <p>${page.description}</p>
+                </div>
+                ${page.url ? `
+                    <div>
+                        <h4 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">URL</h4>
+                        <a href="${page.url}" target="_blank" style="color: var(--primary-color); word-break: break-all;">
+                            ${page.url}
+                        </a>
+                    </div>
+                ` : ''}
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Function to add a new page (can be called from console or extended UI)
+        function addPage(name, description, transportationType, url = '') {
+            const newId = Math.max(...pages.map(p => p.id)) + 1;
+            pages.push({
+                id: newId,
+                name,
+                description,
+                transportationType,
+                url
+            });
+            
+            // Re-render with current filter
+            const activeFilter = document.querySelector('.filter-btn.active');
+            const filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
+            
+            if (filter === 'all' || filter === transportationType) {
+                renderPages(filter === 'all' ? pages : pages.filter(p => p.transportationType === filter));
+            }
+            
+            return newId;
+        }
+
+        // Function to remove a page
+        function removePage(pageId) {
+            const index = pages.findIndex(p => p.id === pageId);
+            if (index > -1) {
+                pages.splice(index, 1);
+                
+                // Re-render
+                const activeFilter = document.querySelector('.filter-btn.active');
+                const filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
+                renderPages(filter === 'all' ? pages : pages.filter(p => p.transportationType === filter));
+                
+                return true;
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
