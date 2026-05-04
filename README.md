@@ -131,15 +131,3 @@ getAllPages();
 // Get specific page
 getPageById(2);
 ```
-
-## Browser Support
-
-Works in all modern browsers:
-- Chrome
-- Firefox
-- Safari
-- Edge
-
-## License
-
-MIT License - Feel free to use and modify as needed.
