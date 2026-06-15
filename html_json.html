@@ -1,0 +1,20 @@
+<canvas id="map" width="400" height="400"></canvas>
+
+<script>
+  fetch("map.json")
+    .then(r => r.json())
+    .then(grid => {
+      const canvas = document.getElementById("map");
+      const ctx = canvas.getContext("2d");
+      const tileSize = 20;
+
+      const colors = { 0: "green", 1: "blue", 2: "gray" };
+
+      grid.forEach((row, r) => {
+        row.forEach((tile, c) => {
+          ctx.fillStyle = colors[tile];
+          ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+        });
+      });
+    });
+</script>
